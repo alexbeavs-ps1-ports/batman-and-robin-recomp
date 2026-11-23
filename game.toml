@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Batman & Robin"
+id = "SLES-00102"
+players = 1
+exe = "disc/SLES_001.02"
+disc = "disc/Batman & Robin (Europe) (En,Fr,De,Es).cue"
+discs = ["disc/Batman & Robin (Europe) (En,Fr,De,Es).cue"]
+disc_serials = ["SLES-00102"]
+load_address = "0x80010000"
+entry_pc = "0x80061A38"
+text_size = "0x0005A800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Batman & Robin (Europe) (En,Fr,De,Es) (Track 1).bin"
+cue_name = "Batman & Robin (Europe) (En,Fr,De,Es).cue"
+boot_exe = "SLES_001.02"
+known_sizes = [503445600]
+known_md5 = [
+  "d56d57618f60cf2311694ad670a38fa9",
+]
+known_sha1 = [
+  "4790e5f95e5611458dd336db9c3a5948510cbfe9",
+]
+known_crc32 = [
+  "33b40cf2",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH5552.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Batman & Robin Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 3
+required_disc_fp = "ad9e6913c94b9433b08e765b5d0aceb57c8c03b04c5bd394fe9455bfca79b17e"

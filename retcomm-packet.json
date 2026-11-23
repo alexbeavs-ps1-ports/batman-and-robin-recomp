@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "id": "batman-and-robin-psx",
+  "name": "Batman & Robin",
+  "kind": "recomp",
+  "platform": "psx",
+  "source_repo": "batman-and-robin-recomp",
+  "rom_identity": {
+    "crc32": [
+      "33b40cf2"
+    ],
+    "md5": [
+      "d56d57618f60cf2311694ad670a38fa9"
+    ],
+    "sha1": [
+      "4790e5f95e5611458dd336db9c3a5948510cbfe9"
+    ],
+    "disc_serials": [
+      "SLES-00102"
+    ],
+    "sizes": [
+      503445600
+    ],
+    "filenames": [
+      "Batman & Robin (Europe) (En,Fr,De,Es).cue",
+      "Batman & Robin (Europe) (En,Fr,De,Es) (Track 1).bin"
+    ],
+    "track_counts": [
+      3
+    ],
+    "disc_fps": [
+      "ad9e6913c94b9433b08e765b5d0aceb57c8c03b04c5bd394fe9455bfca79b17e"
+    ],
+    "require_cue": true
+  },
+  "rom_extensions": [
+    ".cue",
+    ".bin",
+    ".chd"
+  ],
+  "bios_identity": {
+    "required": true,
+    "name": "SCPH5552.BIN",
+    "profile": "SCPH5552",
+    "crc32": [
+      "d786f0b9"
+    ],
+    "md5": [
+      "32736f17079d0b2b7024407c39bd3050"
+    ],
+    "sha1": [
+      "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
+    ],
+    "sha256": [
+      "1faaa18fa820a0225e488d9f086296b8e6c46df739666093987ff7d8fd352c09"
+    ],
+    "sizes": [
+      524288
+    ],
+    "filenames": [
+      "SCPH5552.BIN"
+    ]
+  },
+  "release": {
+    "github": "alexbeavs-ps1-ports/batman-and-robin-recomp",
+    "allow_prerelease": false,
+    "asset_glob": {
+      "windows-x64": "batman-and-robin-*-windows-x64.zip",
+      "linux-x64": "batman-and-robin-*-linux-x64.zip",
+      "macos-arm64": "batman-and-robin-*-macos-arm64.zip",
+      "macos-x64": "batman-and-robin-*-macos-x64.zip"
+    }
+  },
+  "launch": {
+    "windows": "batman_and_robin.exe",
+    "linux": "batman_and_robin",
+    "macos": "batman_and_robin"
+  },
+  "build": {
+    "source": {
+      "github": "alexbeavs-ps1-ports/batman-and-robin-recomp",
+      "ref": ""
+    },
+    "toolchain": {
+      "id": "cmake-clang-v1",
+      "min_version": "1.0.14"
+    },
+    "generate": {
+      "engine": "psxrecomp",
+      "config": "game.toml"
+    },
+    "cmake": {
+      "build_dir": "build",
+      "target": "psx-runtime",
+      "config": "Release"
+    }
+  }
+}
